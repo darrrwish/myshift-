@@ -715,8 +715,65 @@ body.reels{overflow:hidden}
 #nrMore{pointer-events:auto;margin-top:12px;background:transparent;color:#fff;border:1px solid #fff9;border-radius:999px;padding:9px 20px;font:inherit;font-weight:600;cursor:pointer}
 #nsF{width:100%;margin:0 0 10px}
 </style>
-</head>
+<script>(function(){try{var s=JSON.parse(localStorage.getItem("mihwar-theme-v1")||"{}");if(s&&s.mode==="photo"&&s.hasImg)document.documentElement.classList.add("gls-on");}catch(e){}})();</script><style id="gls-style">
+/* ================= «تخصيص الثيم» — بصورة (wallpaper + glass) =================
+   Everything here is scoped to html.gls-on, so الوضع الافتراضي stays exactly as it is. */
+html.gls-on{background:#0b0e13}
+html.gls-on body{background:transparent!important}
+html.gls-on body::before{content:"";position:fixed;inset:0;z-index:-2;background-image:var(--gls-img,none);
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  filter:grayscale(.92) brightness(.62) contrast(1.14)}
+html.gls-on[data-theme=light] body::before{filter:grayscale(.9) brightness(.94) contrast(1.08)}
+#gls-tint{position:fixed;inset:0;z-index:-1;pointer-events:none;display:none;opacity:.8;
+  background:linear-gradient(180deg,rgba(6,9,14,.62) 0%,rgba(6,9,14,.34) 18%,rgba(6,9,14,.24) 40%,rgba(6,9,14,.24) 62%,rgba(6,9,14,.50) 100%)}
+html.gls-on #gls-tint{display:block}
+html.gls-on[data-theme=light] #gls-tint{background:linear-gradient(180deg,rgba(255,255,255,.74) 0%,rgba(255,255,255,.62) 9%,rgba(255,255,255,.40) 17%,rgba(255,255,255,.22) 28%,rgba(255,255,255,.14) 45%,rgba(255,255,255,.13) 62%,rgba(255,255,255,.44) 100%)}
+
+/* glass surfaces: only the ones the app already paints */
+html.gls-on[data-theme=dark]{--sf:rgba(20,25,34,.46);--bg:rgba(255,255,255,.09);--ln:rgba(255,255,255,.18);--dv:rgba(255,255,255,.16)}
+html.gls-on[data-theme=light]{--sf:rgba(255,255,255,.56);--bg:rgba(255,255,255,.44);--ln:rgba(255,255,255,.85);--dv:rgba(10,12,16,.12);--ink:#0A0C10;--mu:#242B36}
+html.gls-on .card,html.gls-on #tot,html.gls-on .np,html.gls-on #nav .fab,html.gls-on .ib,html.gls-on .sheet{
+  -webkit-backdrop-filter:blur(var(--gls-fog,20px)) saturate(135%);backdrop-filter:blur(var(--gls-fog,20px)) saturate(135%)}
+html.gls-on .card,html.gls-on #tot,html.gls-on .np,html.gls-on #nav .fab,html.gls-on .sheet{border:1px solid var(--ln)}
+/* the place blocks inside the totals card must not carry their own glass layer:
+   it left a 14px strip at the card edges and cut the dividers short */
+html.gls-on #tot .pl{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* header + verse sit straight on the wallpaper */
+html.gls-on[data-theme=dark] .top h1,html.gls-on[data-theme=dark] .verse .vt{text-shadow:0 0 10px rgba(0,0,0,.85),0 1px 3px rgba(0,0,0,.7)}
+html.gls-on[data-theme=dark] #dl,html.gls-on[data-theme=dark] .verse .vr{color:#B9C2D0;text-shadow:0 0 8px rgba(0,0,0,.95),0 1px 3px rgba(0,0,0,.85)}
+html.gls-on[data-theme=light] .top h1,html.gls-on[data-theme=light] .verse .vt{color:#0A0C10;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+html.gls-on[data-theme=light] #dl,html.gls-on[data-theme=light] .verse .vr{color:#1B2129!important;opacity:1!important;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+
+/* glass band above, from the top of the screen down to the first card */
+#gtop{position:fixed;inset:0 0 auto 0;z-index:-1;pointer-events:none;display:none;height:0;
+  -webkit-backdrop-filter:blur(26px) saturate(140%);backdrop-filter:blur(26px) saturate(140%);
+  background:linear-gradient(180deg,rgba(12,16,22,.62),rgba(12,16,22,.44));
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 18px),transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 18px),transparent 100%)}
+html.gls-on #gtop{display:block}
+html.gls-on[data-theme=light] #gtop{background:linear-gradient(180deg,rgba(255,255,255,.66),rgba(255,255,255,.50))}
+
+/* separators run the full width of the card, text keeps its padding */
+html.gls-on .dr{border-top:1px solid var(--dv)!important}
+html.gls-on .dr:first-child{border-top:0!important}
+html.gls-on .dn{border-top:1px solid var(--dv)!important;border-inline-end:1px dotted var(--dv)!important}
+html.gls-on .dr:first-child .dn{border-top:0!important}
+html.gls-on .dr.td .dn{border-top:0!important;border-inline-end:0!important}
+html.gls-on #tot .pl+.pl{border-top:0!important;position:relative}
+html.gls-on #tot .pl+.pl::before{content:"";position:absolute;top:0;inset-inline:-14px;height:1px;background:var(--dv)}
+
+/* ===== the settings section itself (same shapes as the app's own controls) ===== */
+.thm-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:6px 0 10px;padding:3px;border-radius:12px;background:var(--bg);border:1px solid var(--ln)}
+.thm-seg.thm3{grid-template-columns:repeat(3,1fr)}
+.thm-seg button{min-height:36px;border:0;border-radius:9px;background:none;color:var(--ink);font:600 13px/1 inherit;font-family:inherit;cursor:pointer}
+.thm-seg button.sel{background:var(--pri);color:var(--pon)}
+.thm-lab{font-size:12px;font-weight:600;color:var(--mu);margin:12px 2px 0}
+.thm-prev{height:104px;border-radius:12px;border:1px solid var(--ln);background-color:var(--bg);background-size:cover;background-position:center;background-repeat:no-repeat;display:grid;place-items:center;font-size:12px;color:var(--mu);margin:8px 0 2px}
+</style></head>
 <body>
+<div id="gtop"></div>
+<div id="gls-tint"></div>
 <div class="wrap">
   <header class="top">
     <div><h1>المِحوَر</h1><p id="dl"></p></div>
@@ -941,6 +998,26 @@ body.reels{overflow:hidden}
 <div id="athT" role="status" aria-live="polite"></div>
 <div class="sheet" id="setSheet" role="dialog" aria-modal="true" hidden>
   <div class="grip"></div><h2>الإعدادات</h2>
+  <h3>تخصيص الثيم</h3>
+  <div class="thm-seg" id="thmMode" role="group" aria-label="وضع الثيم">
+    <button type="button" data-mode="default">افتراضي</button>
+    <button type="button" data-mode="photo">بصورة</button>
+  </div>
+  <div id="thmPhoto" hidden>
+    <label class="btn" style="cursor:pointer">اختار صورة من موبايلك<input class="sr" type="file" id="thmFile" accept="image/*"></label>
+    <div class="thm-prev" id="thmPrev">مفيش صورة</div>
+    <div class="thm-lab">درجة التعتيم</div>
+    <div class="thm-seg thm3" id="thmDim" role="group" aria-label="درجة التعتيم">
+      <button type="button" data-dim="0">خفيف</button><button type="button" data-dim="1">متوسط</button><button type="button" data-dim="2">قوي</button>
+    </div>
+    <div class="thm-lab">قوة الضباب</div>
+    <div class="thm-seg thm3" id="thmFog" role="group" aria-label="قوة الضباب">
+      <button type="button" data-fog="0">خفيف</button><button type="button" data-fog="1">متوسط</button><button type="button" data-fog="2">قوي</button>
+    </div>
+    <button class="btn" id="thmDel" type="button" style="margin-top:10px">مسح الصورة</button>
+  </div>
+  <p class="msg" id="thmMsg" role="status"></p>
+  
   <h3>التطبيق على موبايلك</h3>
   <button class="btn" id="v6Install" type="button">تثبيت المحور</button>
   <p class="ks" id="v6InstallHelp">من رابط الموقع: افتح قائمة المتصفح واختر «إضافة إلى الشاشة الرئيسية». على iPhone استخدم قائمة المشاركة في Safari.</p>
@@ -2482,6 +2559,168 @@ function v6Init(){
 }
 
 v6Init();applyTheme();renderVerse();renderAll();setView(["a","n","r","f"].includes(state.view)?state.view:"s");if(state.view!=="n"||nf()==="saved")refreshNewsOnOpen();
+})();
+</script>
+<script id="gls-script">
+(function(){
+  var TK="mihwar-theme-v1", LSIMG="mihwar-theme-img-v1", DIMS=[.55,.8,1], FOGS=[8,20,34];
+  var DEF={mode:"default",dim:1,fog:1,hasImg:false};
+  var P=read(), dbp=null, url=null, lastH=0;
+
+  function read(){ try{ var s=JSON.parse(localStorage.getItem(TK)||"{}"); return Object.assign({},DEF,(s&&typeof s==="object")?s:{}) }catch(e){ return Object.assign({},DEF) } }
+  function write(){ try{ localStorage.setItem(TK,JSON.stringify(P)) }catch(e){} }
+  function open(){ if(dbp) return dbp; dbp=new Promise(function(res,rej){ var r;
+    try{ r=indexedDB.open("mihwar-theme",1) }catch(e){ return rej(e) }
+    r.onupgradeneeded=function(){ try{ r.result.createObjectStore("kv") }catch(e){} };
+    r.onsuccess=function(){ res(r.result) }; r.onerror=function(){ rej(r.error) }; }); return dbp }
+  function dataURLtoBlob(u){ var p=String(u).split(","), m=(p[0].match(/:(.*?);/)||[,"image/jpeg"])[1];
+    var b=atob(p[1]||""), n=b.length, a=new Uint8Array(n);
+    for(var i=0;i<n;i++) a[i]=b.charCodeAt(i); return new Blob([a],{type:m}) }
+  function blobToDataURL(b){ return new Promise(function(res,rej){ var fr=new FileReader();
+    fr.onload=function(){ res(fr.result) }; fr.onerror=function(){ rej(fr.error) }; fr.readAsDataURL(b) }) }
+  function recompress(b,max,q){ return new Promise(function(res){ try{
+    var u=URL.createObjectURL(b), im=new Image();
+    im.onload=function(){ try{ var w=im.naturalWidth,h=im.naturalHeight,sc=Math.min(1,max/Math.max(w,h));
+      var c=document.createElement("canvas"); c.width=Math.round(w*sc); c.height=Math.round(h*sc);
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      c.toBlob(function(o){ URL.revokeObjectURL(u); res(o||b) },"image/jpeg",q); }catch(e){ URL.revokeObjectURL(u); res(b) } };
+    im.onerror=function(){ URL.revokeObjectURL(u); res(b) }; im.src=u; }catch(e){ res(b) } }) }
+  function lsGet(){ try{ var s=localStorage.getItem(LSIMG); return s?dataURLtoBlob(s):null }catch(e){ return null } }
+  function idbGet(){ return open().then(function(d){ return new Promise(function(res,rej){
+    var r=d.transaction("kv","readonly").objectStore("kv").get("bg");
+    r.onsuccess=function(){ res(r.result||null) }; r.onerror=function(){ rej(r.error) }; }) }) }
+  function getImg(){ return idbGet().then(function(b){ return b||lsGet() }).catch(function(){ return lsGet() }) }
+  function putImg(b){ return idbGet().then(function(){
+      return open().then(function(d){ return new Promise(function(res,rej){
+        var t=d.transaction("kv","readwrite"); t.objectStore("kv").put(b,"bg");
+        t.oncomplete=function(){res()}; t.onerror=function(){rej(t.error)}; t.onabort=function(){rej(t.error)}; }) }) })
+    .then(function(){ try{ localStorage.removeItem(LSIMG) }catch(e){} })
+    .catch(function(){ var src=b;
+      var prep=(b.size>350*1024)?recompress(b,1000,.7):Promise.resolve(b);
+      return prep.then(blobToDataURL).then(function(u){
+        try{ localStorage.removeItem(LSIMG); localStorage.setItem(LSIMG,u) }catch(e){ throw new Error("quota") } }) }) }
+  function rmImg(){ try{ localStorage.removeItem(LSIMG) }catch(e){}
+    return open().then(function(d){ return new Promise(function(res,rej){
+      var t=d.transaction("kv","readwrite"); t.objectStore("kv").delete("bg");
+      t.oncomplete=function(){res()}; t.onerror=function(){rej(t.error)}; }) }).catch(function(){}) }
+
+  function say(t){ var m=document.getElementById("thmMsg"); if(m) m.textContent=t||""; }
+
+  function paint(){
+    var h=document.documentElement;
+    h.style.setProperty("--gls-dim",String(DIMS[P.dim]!==undefined?DIMS[P.dim]:.8));
+    h.style.setProperty("--gls-fog",(FOGS[P.fog]||20)+"px");
+    var t=document.getElementById("gls-tint"); if(t) t.style.opacity=String(DIMS[P.dim]!==undefined?DIMS[P.dim]:.8);
+  }
+
+  function sizeTop(){
+    var g=document.getElementById("gtop"); if(!g) return;
+    var first=document.querySelector("#vShifts .card")||document.querySelector(".wrap .card");
+    var h=140;
+    if(first){ var r=first.getBoundingClientRect(); h=Math.max(0,r.top+(window.pageYOffset||0)+40); }
+    h=Math.round(h);
+    if(h!==lastH){ lastH=h; g.style.height=h+"px"; }
+  }
+
+  function sync(){
+    var m=document.getElementById("thmMode");
+    if(m) Array.prototype.forEach.call(m.querySelectorAll("button"),function(b){ b.classList.toggle("sel",b.dataset.mode===P.mode) });
+    var ph=document.getElementById("thmPhoto"); if(ph) ph.hidden=(P.mode!=="photo");
+    var d=document.getElementById("thmDim");
+    if(d) Array.prototype.forEach.call(d.querySelectorAll("button"),function(b){ b.classList.toggle("sel",+b.dataset.dim===+P.dim) });
+    var f=document.getElementById("thmFog");
+    if(f) Array.prototype.forEach.call(f.querySelectorAll("button"),function(b){ b.classList.toggle("sel",+b.dataset.fog===+P.fog) });
+  }
+
+  function preview(){
+    var el=document.getElementById("thmPrev"); if(!el) return;
+    getImg().then(function(b){
+      if(b){ if(el._u) URL.revokeObjectURL(el._u); el._u=URL.createObjectURL(b);
+        el.style.backgroundImage='url("'+el._u+'")'; el.textContent=""; }
+      else { el.style.backgroundImage="none"; el.textContent="مفيش صورة"; }
+    });
+  }
+
+  function apply(){
+    paint();
+    var h=document.documentElement;
+    return getImg().then(function(b){
+      if(url){ URL.revokeObjectURL(url); url=null; }
+      if(P.mode==="photo" && b){
+        url=URL.createObjectURL(b);
+        h.style.setProperty("--gls-img",'url("'+url+'")');
+        h.classList.add("gls-on");
+      } else {
+        h.style.removeProperty("--gls-img");
+        h.classList.remove("gls-on");
+      }
+      P.hasImg=!!b; write();
+      sizeTop(); sync();
+    });
+  }
+
+  function shrink(file){
+    return new Promise(function(res,rej){
+      var u=URL.createObjectURL(file), im=new Image();
+      im.onload=function(){
+        try{
+          var M=1400, w=im.naturalWidth||im.width, hh=im.naturalHeight||im.height;
+          var s=Math.min(1,M/Math.max(w,hh)); w=Math.round(w*s); hh=Math.round(hh*s);
+          var c=document.createElement("canvas"); c.width=w; c.height=hh;
+          c.getContext("2d").drawImage(im,0,0,w,hh);
+          c.toBlob(function(b){ URL.revokeObjectURL(u); b?res(b):rej(new Error("blob")) },"image/jpeg",.82);
+        }catch(e){ URL.revokeObjectURL(u); rej(e) }
+      };
+      im.onerror=function(){ URL.revokeObjectURL(u); rej(new Error("img")) };
+      im.src=u;
+    });
+  }
+
+  function wire(){
+    var m=document.getElementById("thmMode");
+    if(m) m.addEventListener("click",function(e){
+      var b=e.target.closest("button[data-mode]"); if(!b) return;
+      P.mode=b.dataset.mode; write();
+      if(P.mode==="photo" && !P.hasImg) say("اختار صورة من موبايلك الأول.");
+      else say("");
+      apply().then(preview);
+    });
+    var d=document.getElementById("thmDim");
+    if(d) d.addEventListener("click",function(e){
+      var b=e.target.closest("button[data-dim]"); if(!b) return;
+      P.dim=+b.dataset.dim; write(); apply();
+    });
+    var f=document.getElementById("thmFog");
+    if(f) f.addEventListener("click",function(e){
+      var b=e.target.closest("button[data-fog]"); if(!b) return;
+      P.fog=+b.dataset.fog; write(); apply();
+    });
+    var inp=document.getElementById("thmFile");
+    if(inp) inp.addEventListener("change",function(e){
+      var file=e.target.files&&e.target.files[0]; if(!file) return;
+      say("جاري تجهيز الصورة…");
+      shrink(file).then(function(b){ return putImg(b) }).then(function(){
+        P.mode="photo"; write(); return apply();
+      }).then(function(){
+        preview(); say("اتحفظت الصورة ✓");
+      }).catch(function(){ say("مقدرتش أحفظ الصورة. جرّب صورة تانية أو أصغر."); });
+      e.target.value="";
+    });
+    var del=document.getElementById("thmDel");
+    if(del) del.addEventListener("click",function(){
+      rmImg().then(function(){ P.hasImg=false; write(); return apply() }).then(function(){ preview(); say("اتمسحت الصورة."); })
+        .catch(function(){ say("مقدرتش أمسح الصورة.") });
+    });
+    var gear=document.getElementById("gear");
+    if(gear) gear.addEventListener("click",function(){ sync(); preview(); say(""); });
+  }
+
+  window.__gls={apply:apply,prefs:function(){return P},setPrefs:function(o){Object.assign(P,o);write()},put:putImg,preview:preview};
+
+  wire(); apply();
+  window.addEventListener("resize",function(){ sizeTop() });
+  window.addEventListener("scroll",function(){ sizeTop() },{passive:true});
+  [300,900,1800,3000].forEach(function(ms){ setTimeout(sizeTop,ms) });
 })();
 </script>
 </body>
